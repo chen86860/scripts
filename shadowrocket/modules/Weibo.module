@@ -51,6 +51,8 @@ DOMAIN-SUFFIX,api.touch-moblie.com,REJECT
 [Body Rewrite]
 
 http-response-jq ^https?:\/\/api\.weibo\.cn\/\d\/ug\/checkin\/stream '.items |= map(select(.category != "card"))'
+# > 微博国际版：热门流广告博文（readtimetype=adMblog / ad_state=1），weibo_json.js 的 isAd() 识别不到
+http-response-jq ^https?:\/\/api\.weibo\.cn\/\d\/statuses\/container_timeline_hot '.items |= map(select(.data.readtimetype != "adMblog" and .data.ad_state != 1))'
 
 [Script]
 
