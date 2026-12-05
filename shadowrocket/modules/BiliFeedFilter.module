@@ -1,0 +1,14 @@
+#!url=https://raw.githubusercontent.com/chen86860/scripts/main/shadowrocket/modules/BiliFeedFilter.module
+#!name=B站推荐过滤
+#!desc=首页推荐流移除「新号（16 位 UID）且播放量低于阈值」的视频
+#!system=ios
+#!category=哔哩哔哩
+#!date=2026-12-05
+#!arguments=播放量阈值:10000,测试通知:1
+#!arguments-desc=播放量阈值: 低于此播放量且为新号的视频会被移除\n测试通知: 1=每次过滤弹通知, 0=关闭
+
+[Script]
+B站推荐过滤 = type=http-response,pattern=^https:\/\/app\.bili(bili\.com|api\.net)\/x\/v2\/feed\/index\?,requires-body=1,max-size=0,timeout=10,script-path=https://raw.githubusercontent.com/chen86860/scripts/main/QuantumultX/scripts/bilibili_feed_filter.js,argument=min_view={{{播放量阈值}}}&notify={{{测试通知}}}
+
+[MITM]
+hostname = %APPEND% app.bilibili.com, app.biliapi.net
